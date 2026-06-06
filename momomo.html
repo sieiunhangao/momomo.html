@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Liệu Ôn Thi HSG Sinh 8 - Hệ Tuần Hoàn</title>
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #457b9d;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+            --accent-blue: #1d3557;
+            --accent-green: #2a9d8f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-blue));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-opacity: 0.9;
+            font-style: italic;
+        }
+
+        .question-box {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--primary-color);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question-box h2 {
+            margin: 0;
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+        }
+
+        .section-title {
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Thống kê tỷ lệ phần trăm */
+        .ratio-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .ratio-card {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .ratio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ratio-card.huyết-tương { border-top: 5px solid var(--secondary-color); }
+        .ratio-card.tế-bào-máu { border-top: 5px solid var(--primary-color); }
+
+        .percentage {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .huyết-tương .percentage { color: var(--secondary-color); }
+        .tế-bào-máu .percentage { color: var(--primary-color); }
+
+        .component-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .component-list li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .component-list li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Lưới các thẻ cấu tạo & chức năng */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1-fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .ratio-container { flex-direction: column; }
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+
+        .card-header {
+            color: white;
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .info-card.hong-cau .card-header { background-color: #d90429; }
+        .info-card.bach-cau .card-header { background-color: #3a86ff; }
+        .info-card.tieu-cau .card-header { background-color: #f77f00; }
+        .info-card.huyen-tuong-detail .card-header { background-color: #2a9d8f; }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .sub-section {
+            margin-bottom: 15px;
+        }
+
+        .sub-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 5px;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .badge-structure { background-color: #6c757d; }
+        .badge-function { background-color: #198754; }
+
+        .content-text {
+            text-align: justify;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 5px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e1e8ed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Chuyên Đề: Hệ Tuần Hoàn</h1>
+            <p>Tài liệu bồi dưỡng Học sinh giỏi Sinh học lớp 8</p>
+        </header>
+
+        <div class="question-box">
+            <h2><strong>Câu 1:</strong> Nêu thành phần, cấu tạo và chức năng của hệ tuần hoàn của máu?</h2>
+        </div>
+
+        <div class="section-title">
+            <span>a) Thành phần cấu tạo của máu</span>
+        </div>
+        
+        <div class="ratio-container" style="margin-top: 20px;">
+            <div class="ratio-card huyết-tương">
+                <h3>Huyết Tương</h3>
+                <div class="percentage">55%</div>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">Thể tích máu</p>
+                <ul class="component-list">
+                    <li>Nước (chiếm 90%)</li>
+                    <li>Chất hữu cơ (Protein, Lipid, Gluxit, Vitamin)</li>
+                    <li>Muối khoáng, chất tiết và chất thải...</li>
+                </ul>
+            </div>
+
+            <div class="ratio-card tế-bào-máu">
+                <h3>Các Tế Bào Máu</h3>
+                <div class="percentage">45%</div>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">Thể tích máu</p>
+                <ul class="component-list">
+                    <li>Hồng cầu</li>
+                    <li>Bạch cầu</li>
+                    <li>Tiểu cầu</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span>b) Cấu tạo và chức năng của các thành phần</span>
+        </div>
+
+        <div class="grid-layout">
+            <div class="info-card hong-cau">
+                <div class="card-header">1. Hồng Cầu</div>
+                <div class="card-body">
+                    <div class="sub-section">
+                        <span class="badge badge-structure">Cấu tạo</span>
+                        <p class="content-text">Tế bào không nhân, hình đĩa, lõm 2 mặt, chỉ tồn tại được khoảng 130 ngày (do đó luôn được thay thế bằng các hồng cầu mới hoạt động mạnh hơn). Thành phần chủ yếu là các huyết sắc tố (Hb) có khả năng liên kết lỏng lẻo với O₂ và CO₂.</p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed #e1e8ed; margin: 15px 0;">
+                    <div class="sub-section">
+                        <span class="badge badge-function">Chức năng</span>
+                        <p class="content-text">Vận chuyển O₂ và CO₂; góp phần tạo áp suất thẩm thấu thể keo; điều hòa cân bằng Acid - Base trong máu và quy định nhóm máu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card bach-cau">
+                <div class="card-header">2. Bạch Cầu</div>
+                <div class="card-body">
+                    <div class="sub-section">
+                        <span class="badge badge-structure">Cấu tạo</span>
+                        <p class="content-text">Tế bào có nhân, kích thước lớn hơn hồng cầu, hình dạng không ổn định (thay đổi linh hoạt).</p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed #e1e8ed; margin: 15px 0;">
+                    <div class="sub-section">
+                        <span class="badge badge-function">Chức năng</span>
+                        <p class="content-text">Bảo vệ cơ thể chống vi khuẩn đột nhập bằng các cơ chế: thực bào, tạo kháng thể, và tiết protein đặc hiệu làm phá hủy các tế bào bị nhiễm bệnh.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card tieu-cau">
+                <div class="card-header">3. Tiểu Cầu</div>
+                <div class="card-body">
+                    <div class="sub-section">
+                        <span class="badge badge-structure">Cấu tạo</span>
+                        <p class="content-text">Là các mảnh tế bào chất của tế bào mẹ sinh ra tiểu cầu trong tủy xương. Kích thước rất nhỏ, cấu tạo đơn giản, cực kỳ dễ bị phá vỡ khi máu ra khỏi mạch.</p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed #e1e8ed; margin: 15px 0;">
+                    <div class="sub-section">
+                        <span class="badge badge-function">Chức năng</span>
+                        <p class="content-text">Giải phóng một loại enzyme khởi động quá trình gây đông máu, giúp bảo vệ cơ thể tránh mất máu khi bị thương.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card huyen-tuong-detail">
+                <div class="card-header">4. Huyết Tương</div>
+                <div class="card-body">
+                    <div class="sub-section">
+                        <span class="badge badge-structure">Cấu tạo</span>
+                        <p class="content-text">Là phần chất lỏng của máu. Trong đó nước chiếm 90%, 10% còn lại là các chất hòa tan gồm: protein, lipid, gluxit, vitamin, muối khoáng, chất thải và chất tiết.</p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed #e1e8ed; margin: 15px 0;">
+                    <div class="sub-section">
+                        <span class="badge badge-function">Chức năng</span>
+                        <p class="content-text">Duy trì máu ở thể lỏng để dễ dàng lưu thông trong hệ mạch; vận chuyển chất dinh dưỡng, chất thải, hóc-môn và muối khoáng dưới dạng hòa tan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 - Tài liệu Học sinh giỏi Sinh học lớp 8 | Chúc các bạn ôn tập tốt!</p>
+        </footer>
+    </div>
+
+</body>
+</html>
